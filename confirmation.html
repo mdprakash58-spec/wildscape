@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WildScape | Confirmation</title>
+    <link rel="stylesheet" href="site.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px 15px;
+            background: #10251B;
+            color: #E8E5D9;
+            font-family: Georgia, serif;
+        }
+
+        .confirm-box {
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 35px;
+            background: #1D382A;
+            border: 1px solid #C5A66A;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .check {
+            font-size: 55px;
+            color: #C5A66A;
+        }
+
+        h1, h2, h3 {
+            color: #C5A66A;
+        }
+
+        #bookingDetails {
+            margin-top: 25px;
+            padding: 20px;
+            background: #10251B;
+            border-radius: 10px;
+            text-align: left;
+            line-height: 1.8;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 13px 25px;
+            background: #C5A66A;
+            color: #10251B;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+/* CONFIRMATION PAGE MOBILE RESPONSIVE */
+
+@media screen and (max-width: 600px) {
+
+    body {
+        padding: 15px 10px;
+    }
+
+    .confirm-box {
+        width: 100%;
+        margin: 20px auto;
+        padding: 22px 15px;
+    }
+
+    .check {
+        font-size: 42px;
+    }
+
+    h1 {
+        font-size: 27px;
+    }
+
+    h2 {
+        font-size: 19px;
+    }
+
+    #bookingDetails {
+        padding: 15px;
+        font-size: 14px;
+        overflow-wrap: anywhere;
+    }
+
+    a {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+    </style>
+</head>
+
+<body>
+
+<div class="ws-nav-bar">
+    <div class="ws-nav-group">
+        <button type="button" class="ws-nav-btn" data-ws-back data-fallback="trip-plans.html">← Back to Previous Page</button>
+        <a href="index.html" class="ws-nav-btn">🏠 Back to Home</a>
+    </div>
+    <div class="ws-nav-group">
+        <a href="trip-plans.html" class="ws-nav-btn primary">Your Trip Plans</a>
+    </div>
+</div>
+
+<div class="confirm-box">
+
+    <div class="check">✓</div>
+
+    <h1>Thank You!</h1>
+
+    <h2>Your Booking Request Is Received</h2>
+
+    <p>
+        Thank you for choosing WildScape.
+        Your travel request has been submitted.
+    </p>
+
+    <p>
+        Our team will review your request
+        and contact you with confirmation.
+    </p>
+
+    <div id="bookingDetails">
+        Loading booking details...
+    </div>
+
+    <a href="index.html">BACK TO HOME</a>
+
+</div>
+
+<script src="backend.js"></script>
+<script src="site.js" defer></script>
+<script src="confirmation.js"></script>
+
+</body>
+</html>

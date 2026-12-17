@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WildScape | Contact Us</title>
+    <link rel="stylesheet" href="site.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 25px;
+            background: #10251B;
+            color: #E8E5D9;
+            font-family: Georgia, serif;
+        }
+
+        .contact-box {
+            max-width: 550px;
+            margin: 40px auto;
+            padding: 30px;
+            background: #1D382A;
+            border: 1px solid #C5A66A;
+            border-radius: 15px;
+        }
+
+        h1 {
+            color: #C5A66A;
+            text-align: center;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 13px;
+            margin: 10px 0;
+            background: #10251B;
+            color: white;
+            border: 1px solid #C5A66A;
+            border-radius: 6px;
+        }
+
+        textarea {
+            height: 120px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #C5A66A;
+            color: #10251B;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+@media (max-width: 600px) {
+    body { padding: 15px 10px; }
+    .contact-box, .contact-container {
+        width: 100%;
+        max-width: 100%;
+        padding: 20px 15px;
+    }
+    input, textarea, button {
+        width: 100%;
+        max-width: 100%;
+    }
+}
+
+    </style>
+</head>
+
+<body>
+
+<div class="ws-nav-bar">
+    <div class="ws-nav-group">
+        <button type="button" class="ws-nav-btn" data-ws-back data-fallback="index.html">← Back to Previous Page</button>
+        <a href="index.html" class="ws-nav-btn">🏠 Back to Home</a>
+    </div>
+</div>
+
+<div class="contact-box">
+
+    <h1>Contact WildScape</h1>
+
+    <p>Have questions? Send us a message.</p>
+
+    <form id="contactForm">
+
+        <input type="text" name="name" placeholder="Your Name" maxlength="120" required>
+
+        <input type="email" name="email" placeholder="Your Email" required>
+
+        <input type="tel" name="phone" placeholder="Phone Number"
+               pattern="[0-9]{10}" maxlength="10" required>
+
+        <textarea name="message" maxlength="3000" placeholder="Your Message" required></textarea>
+
+        <button type="submit">SEND MESSAGE</button>
+
+    </form>
+
+</div>
+
+<script src="backend.js"></script>
+<script src="site.js" defer></script>
+<script src="contact.js"></script>
+
+</body>
+</html>

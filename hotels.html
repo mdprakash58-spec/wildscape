@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WildScape | Hotels</title>
+    <link rel="stylesheet" href="site.css">
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 25px 15px;
+            background: #10251B;
+            color: #E8E5D9;
+            font-family: Georgia, serif;
+        }
+
+        .hotel-box {
+            max-width: 960px;
+            margin: 20px auto;
+            padding: 30px;
+            background: #1D382A;
+            border: 1px solid #C5A66A;
+            border-radius: 15px;
+        }
+
+        h1 {
+            color: #C5A66A;
+            text-align: center;
+            margin-bottom: 8px;
+        }
+
+        .note {
+            text-align: center;
+            color: #C5A66A;
+            margin: 10px 0 18px;
+        }
+
+        .demo-banner {
+            padding: 12px 16px;
+            margin: 14px 0 20px;
+            background: rgba(16, 37, 27, 0.9);
+            border: 1px solid rgba(197, 166, 106, 0.7);
+            border-radius: 10px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .destination-banner {
+            display: none;
+            padding: 12px 16px;
+            margin-bottom: 18px;
+            background: rgba(197, 166, 106, 0.14);
+            border-left: 4px solid #C5A66A;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        .search-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 14px;
+            align-items: end;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            color: #E8E5D9;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin-top: 6px;
+            background: #10251B;
+            color: white;
+            border: 1px solid #C5A66A;
+            border-radius: 6px;
+        }
+
+        button.search-btn {
+            width: 100%;
+            padding: 13px 18px;
+            background: #C5A66A;
+            color: #10251B;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+
+        .results-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin: 26px 0 14px;
+            padding-top: 18px;
+            border-top: 1px solid rgba(197, 166, 106, 0.35);
+        }
+
+        .results-header h2 {
+            color: #C5A66A;
+            margin: 0;
+            font-size: 22px;
+        }
+
+        .sort-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sort-wrap select {
+            width: auto;
+            min-width: 210px;
+            margin-top: 0;
+        }
+
+        .hotel-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+            gap: 20px;
+            margin-top: 12px;
+        }
+
+        .hotel-result {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 18px;
+            background: #10251B;
+            border: 1px solid rgba(197, 166, 106, 0.65);
+            border-radius: 12px;
+        }
+
+        .hotel-img {
+            width: 100%;
+            height: 185px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 14px;
+            border: 1px solid rgba(197, 166, 106, 0.4);
+            background: #1D382A;
+        }
+
+        .hotel-result h3 {
+            color: #C5A66A;
+            margin: 8px 0 10px;
+            font-size: 20px;
+        }
+
+        .hotel-meta {
+            margin: 6px 0;
+            font-size: 14px;
+            line-height: 1.5;
+            color: #E8E5D9;
+        }
+
+        .hotel-price {
+            margin: 10px 0;
+            font-size: 18px;
+            font-weight: bold;
+            color: #C5A66A;
+        }
+
+        .hotel-links {
+            margin: 12px 0;
+        }
+
+        .map-link {
+            display: inline-block;
+            padding: 8px 14px;
+            border: 1px solid #C5A66A;
+            border-radius: 20px;
+            color: #C5A66A;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .map-link:hover {
+            background: #C5A66A;
+            color: #10251B;
+        }
+
+        .book-hotel-btn {
+            width: 100%;
+            padding: 13px;
+            margin-top: 14px;
+            background: #C5A66A;
+            color: #10251B;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 15px;
+            letter-spacing: 0.6px;
+            cursor: pointer;
+        }
+
+        .book-hotel-btn:hover {
+            background: #E8E5D9;
+        }
+
+        @media (max-width: 768px) {
+            body { padding: 15px 10px; overflow-x: hidden; }
+            .hotel-box {
+                width: 100%;
+                max-width: 100%;
+                padding: 18px 14px;
+            }
+            .search-grid,
+            .hotel-grid {
+                grid-template-columns: 1fr;
+            }
+            .search-grid > *,
+            .hotel-grid > *,
+            .hotel-result {
+                min-width: 0;
+                max-width: 100%;
+                overflow-wrap: anywhere;
+            }
+            .sort-wrap {
+                width: 100%;
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .sort-wrap select,
+            input, select, button {
+                width: 100%;
+                min-width: 0;
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="ws-nav-bar">
+    <div class="ws-nav-group">
+        <button type="button" class="ws-nav-btn" data-ws-back data-fallback="trip-ready.html">← Back to Previous Page</button>
+        <a href="index.html" class="ws-nav-btn">🏠 Back to Home</a>
+    </div>
+    <div class="ws-nav-group">
+        <a href="trip-plans.html" class="ws-nav-btn primary">Your Trip Plans</a>
+    </div>
+</div>
+
+<div class="hotel-box">
+
+    <h1>Nearest Stays &amp; Hotels</h1>
+    <p class="note">Discover accommodations near your selected Karnataka destination.</p>
+
+    <div id="destinationBanner" class="destination-banner"></div>
+
+    <div class="demo-banner">
+        <strong>Listing Notice:</strong> Live third-party hotel search is not configured. Hotel records shown below come from MySQL and are clearly marked as <strong>Demo Listings</strong> where applicable; ratings are only shown as verified when verified in the database.
+    </div>
+
+    <form id="hotelForm">
+        <div class="search-grid">
+            <label>Select District
+                <select id="hotelDistrict" name="district" required>
+                    <option value="">Choose District</option>
+                    <option>Hassan</option>
+                    <option>Mysuru</option>
+                    <option>Kodagu</option>
+                    <option>Chikkamagaluru</option>
+                    <option>Uttara Kannada</option>
+                    <option>Shivamogga</option>
+                    <option>Dakshina Kannada</option>
+                    <option>Belagavi</option>
+                    <option>Bengaluru</option>
+                    <option>Chamarajanagar</option>
+                </select>
+            </label>
+
+            <label>Check-in Date
+                <input type="date" id="checkin" name="checkin" required>
+            </label>
+
+            <label>Check-out Date
+                <input type="date" id="checkout" name="checkout" required>
+            </label>
+
+            <label>Rooms
+                <input type="number" id="roomsInput" name="rooms" min="1" max="10" value="1" required>
+            </label>
+
+            <label>Guests
+                <input type="number" id="guestsInput" name="guests" min="1" max="20" value="2" required>
+            </label>
+
+            <div>
+                <button type="submit" class="search-btn">SEARCH HOTELS</button>
+            </div>
+        </div>
+    </form>
+
+    <div class="results-header">
+        <h2 id="resultsTitle">Available Hotels</h2>
+        <div class="sort-wrap">
+            <label for="sortSelect">Sort by:</label>
+            <select id="sortSelect">
+                <option value="distance">Nearest Distance</option>
+                <option value="price_asc">Price: Low to High</option>
+                <option value="price_desc">Price: High to Low</option>
+            </select>
+        </div>
+    </div>
+
+    <div id="hotelResults" aria-live="polite">
+        <p class="note">Select a district and dates to view available stays.</p>
+    </div>
+
+</div>
+
+<script src="backend.js"></script>
+<script src="site.js" defer></script>
+<script src="hotels.js" defer></script>
+
+</body>
+</html>

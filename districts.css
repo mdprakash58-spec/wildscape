@@ -1,0 +1,477 @@
+:root {
+    --forest: #10251B;
+    --moss: #1D382A;
+    --gold: #C5A66A;
+    --cream: #E8E5D9;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Georgia, serif;
+    background: var(--forest);
+    color: var(--cream);
+}
+
+header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 25px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 10;
+    background: rgba(5, 20, 12, 0.7);
+}
+
+header h2 {
+    color: var(--gold);
+    font-size: 28px;
+    letter-spacing: 3px;
+}
+
+nav a {
+    color: var(--cream);
+    text-decoration: none;
+    margin-left: 25px;
+}
+
+nav a:hover {
+    color: var(--gold);
+}
+
+/* BACKGROUND */
+
+.district-hero {
+    min-height: 100vh;
+    position: relative;
+    padding: 150px 7% 80px;
+    background:
+        linear-gradient(rgba(5,20,12,.78), rgba(5,20,12,.9)),
+        url("https://images.unsplash.com/photo-1448375240586-882707db888b")
+        center/cover fixed;
+}
+
+.district-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+}
+
+.district-content h1 {
+    color: var(--gold);
+    font-size: clamp(38px, 6vw, 65px);
+    margin-bottom: 15px;
+}
+
+.district-content p {
+    font-size: 18px;
+    letter-spacing: 2px;
+    margin-bottom: 55px;
+}
+
+.district-content h2 {
+    font-size: 27px;
+    margin-bottom: 30px;
+}
+
+/* DISTRICT BUTTONS */
+
+.district-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 950px;
+    margin: auto;
+}
+
+.district-list button {
+    padding: 22px 15px;
+    background: rgba(29,56,42,.9);
+    color: var(--cream);
+    border: 1px solid var(--gold);
+    border-radius: 8px;
+    font-family: Georgia, serif;
+    font-size: 17px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.district-list button:hover {
+    background: var(--gold);
+    color: var(--forest);
+    transform: translateY(-5px);
+}
+
+/* PARK SECTION */
+
+#parksSection {
+    margin-top: 65px;
+    scroll-margin-top: 30px;
+}
+
+#parksSection > h2 {
+    color: var(--gold);
+    font-size: 32px;
+    margin-bottom: 30px;
+}
+
+.park-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    max-width: 950px;
+    margin: auto;
+}
+
+.park-card {
+    background: rgba(16,37,27,.95);
+    border: 1px solid rgba(197,166,106,.5);
+    border-radius: 12px;
+    padding: 30px 20px;
+    text-align: left;
+    transition: .3s;
+}
+
+.park-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--gold);
+}
+
+.park-card h3 {
+    color: var(--gold);
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+.park-card p {
+    color: var(--cream);
+    font-size: 15px;
+    margin-bottom: 20px;
+    letter-spacing: 0;
+}
+
+.park-card button {
+    padding: 12px 22px;
+    background: var(--gold);
+    color: var(--forest);
+    border: 1px solid var(--gold);
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+.park-card button:hover {
+    background: transparent;
+    color: var(--gold);
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+
+    header {
+        padding: 20px;
+    }
+
+    header h2 {
+        font-size: 20px;
+    }
+
+    .district-hero {
+        padding: 130px 20px 60px;
+        background-attachment: scroll;
+    }
+
+    .district-list {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .district-list button {
+        font-size: 14px;
+        padding: 18px 8px;
+    }
+
+    .district-content p {
+        font-size: 14px;
+    }
+
+    .park-list {
+        grid-template-columns: 1fr;
+    }
+}
+.park-card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    display: block;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    background: #1D382A;
+    
+}
+.no-photo {
+    width: 100%;
+    height: 250px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #C5A66A;
+    background: #1D382A;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    font-size: 16px;
+}
+
+.photo-credit {
+    display: block;
+    color: #C5A66A;
+    margin-bottom: 15px;
+}
+/* SEARCH PARKS */
+
+.search-box {
+    margin: 40px auto;
+    padding: 25px;
+    max-width: 650px;
+    background: rgba(20, 48, 34, 0.9);
+    border: 1px solid #C5A66A;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.search-box h2 {
+    color: #C5A66A;
+    margin-bottom: 20px;
+}
+
+.search-box input {
+    width: 65%;
+    padding: 14px;
+    border: 1px solid #C5A66A;
+    border-radius: 7px;
+    outline: none;
+    font-size: 15px;
+}
+
+.search-box button {
+    padding: 14px 22px;
+    background: #C5A66A;
+    color: #10251b;
+    border: none;
+    border-radius: 7px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.search-box button:hover {
+    background: white;
+}
+
+@media (max-width: 600px) {
+    .search-box input {
+        width: 100%;
+        margin-bottom: 12px;
+    }
+}
+/* CATEGORY FILTER */
+
+.category-filter {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 25px;
+    background: rgba(20, 48, 34, 0.92);
+    border: 1px solid #C5A66A;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.category-filter h2 {
+    color: #C5A66A;
+    margin-bottom: 20px;
+}
+
+.category-filter button {
+    margin: 8px;
+    padding: 12px 20px;
+    background: #1D382A;
+    color: white;
+    border: 1px solid #C5A66A;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.category-filter button:hover {
+    background: #C5A66A;
+    color: #10251b;
+    transform: translateY(-3px);
+}
+
+@media (max-width: 600px) {
+    .category-filter button {
+        width: 100%;
+        margin: 6px 0;
+    }
+}
+.favorites-section {
+    text-align: center;
+    margin: 25px auto;
+}
+
+.favorites-section button {
+    padding: 13px 28px;
+    background: #c5a66a;
+    color: #10251b;
+    border: none;
+    border-radius: 25px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.favorites-section button:hover {
+    background: white;
+    transform: translateY(-3px);
+}
+/* FAVORITES BUTTON */
+
+.park-card button {
+    display: inline-block;
+    margin: 8px 5px;
+    padding: 12px 18px;
+    background: #C5A66A;
+    color: #10251B;
+    border: none;
+    border-radius: 25px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.park-card button:hover {
+    background: #E8E5D9;
+    transform: translateY(-3px);
+}
+
+.park-card button:active {
+    transform: scale(0.96);
+}
+.site-footer {
+    background: #081b13;
+    color: #e8e5d9;
+    text-align: center;
+    padding: 35px 15px;
+    margin-top: 50px;
+    border-top: 2px solid #c5a66a;
+}
+
+.site-footer h2 {
+    color: #c5a66a;
+    margin-bottom: 12px;
+}
+
+.site-footer p {
+    margin: 10px;
+}
+
+.site-footer small {
+    display: block;
+    margin-top: 20px;
+    color: #c5a66a;
+}
+
+#categoryFilter {
+    display: block;
+    width: 250px;
+    max-width: 90%;
+    margin: 20px auto;
+    padding: 13px 16px;
+    background: #10251B;
+    color: #E8E5D9;
+    border: 2px solid #C5A66A;
+    border-radius: 25px;
+    font-size: 15px;
+    cursor: pointer;
+    outline: none;
+}
+
+#categoryFilter:focus {
+    border-color: white;
+    box-shadow: 0 0 10px #C5A66A;
+}
+
+#categoryFilter option {
+    background: #10251B;
+    color: #E8E5D9;
+}
+
+.search-box h3 {
+    color: #C5A66A;
+    text-align: center;
+    margin-top: 25px;
+}
+
+/* DISTRICTS MOBILE RESPONSIVE */
+
+@media screen and (max-width: 768px) {
+
+    header {
+        position: relative;
+        flex-direction: column;
+        gap: 10px;
+        padding: 16px 14px;
+        background: rgba(5, 20, 12, 0.92);
+    }
+
+    .district-hero {
+        padding-top: 24px;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    nav a {
+        margin-left: 0;
+        font-size: 13px;
+        padding: 6px 8px;
+    }
+
+    .park-list {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .park-card {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .park-card img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+    }
+
+    input, select, button {
+        max-width: 100%;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+}
+

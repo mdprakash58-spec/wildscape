@@ -1,0 +1,185 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    background:
+        linear-gradient(rgba(5, 25, 15, 0.88), rgba(5, 25, 15, 0.95)),
+        url("https://images.unsplash.com/photo-1448375240586-882707db888b");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: white;
+}
+
+/* BACK BUTTON */
+
+.back-button {
+    display: inline-block;
+    margin: 25px;
+    padding: 12px 22px;
+    color: #d8bd83;
+    border: 1px solid #d8bd83;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.back-button:hover {
+    background: #d8bd83;
+    color: #10251b;
+}
+
+/* MAIN DETAILS CONTAINER */
+
+.park-details {
+    width: 90%;
+    max-width: 1100px;
+    margin: 20px auto 60px;
+    padding: 30px;
+    background: rgba(12, 39, 25, 0.94);
+    border: 1px solid #c5a66a;
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+/* PARK IMAGE */
+
+.main-park-image {
+    width: 100%;
+    height: 450px;
+    object-fit: cover;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    border: 2px solid #c5a66a;
+}
+
+/* HEADINGS */
+
+.park-details h1 {
+    color: #d8bd83;
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.park-details h2 {
+    color: #d8bd83;
+    margin-bottom: 15px;
+}
+
+.park-details h3 {
+    color: #b9d6a7;
+    margin-bottom: 25px;
+}
+
+/* CONTENT SECTIONS */
+
+.details-section {
+    margin-top: 30px;
+    padding: 22px;
+    background: rgba(255, 255, 255, 0.06);
+    border-left: 4px solid #c5a66a;
+    border-radius: 10px;
+}
+
+.details-section p {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #eeeeee;
+}
+
+.details-section ul {
+    padding-left: 25px;
+}
+
+.details-section li {
+    margin: 12px 0;
+    line-height: 1.6;
+}
+
+/* GOOGLE MAPS BUTTON */
+
+.map-button {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 14px 28px;
+    background: #c5a66a;
+    color: #10251b;
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.map-button:hover {
+    background: white;
+    transform: translateY(-3px);
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .park-details {
+        width: 94%;
+        padding: 18px;
+    }
+
+    .main-park-image {
+        height: 250px;
+    }
+
+    .park-details h1 {
+        font-size: 26px;
+    }
+
+    .details-section {
+        padding: 15px;
+    }
+
+    .back-button {
+        margin: 15px;
+    }
+}
+
+/* PARK DETAILS MOBILE RESPONSIVE */
+
+@media screen and (max-width: 768px) {
+
+    body {
+        padding: 15px;
+    }
+
+    .park-details {
+        width: 100%;
+        padding: 15px;
+    }
+
+    .park-details img {
+        width: 100%;
+        height: auto;
+        border-radius: 10px;
+    }
+
+    .park-details h1 {
+        font-size: 26px;
+    }
+
+    .park-details p {
+        font-size: 15px;
+        line-height: 1.6;
+    }
+
+    .map-button,
+    .back-button {
+        display: block;
+        width: 100%;
+        text-align: center;
+        margin: 10px 0;
+    }
+}

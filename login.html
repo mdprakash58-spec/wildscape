@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WildScape | Login</title>
+    <link rel="stylesheet" href="site.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: #10251B;
+            font-family: Georgia, serif;
+            color: #E8E5D9;
+            padding: 20px;
+        }
+
+        .auth-shell {
+            max-width: 460px;
+            margin: 10px auto;
+        }
+
+        .login-box {
+            width: 100%;
+            padding: 35px;
+            background: #1D382A;
+            border: 1px solid #C5A66A;
+            border-radius: 15px;
+        }
+
+        h1 {
+            color: #C5A66A;
+            text-align: center;
+        }
+
+        p {
+            text-align: center;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            margin: 10px 0;
+            background: #10251B;
+            color: white;
+            border: 1px solid #C5A66A;
+            border-radius: 6px;
+        }
+
+        button[type="submit"] {
+            width: 100%;
+            padding: 14px;
+            margin-top: 18px;
+            background: #C5A66A;
+            color: #10251B;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        a {
+            color: #C5A66A;
+        }
+
+        .flow-banner {
+            display: none;
+            margin-bottom: 14px;
+            padding: 10px 14px;
+            border-radius: 8px;
+            background: rgba(197, 166, 106, 0.14);
+            border: 1px solid #C5A66A;
+            font-size: 14px;
+            line-height: 1.5;
+            text-align: center;
+        }
+
+        .auth-msg {
+            display: none;
+            margin-top: 12px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .auth-msg.error {
+            background: rgba(155, 48, 39, 0.3);
+            border: 1px solid #e37e73;
+            color: #ffb8b0;
+        }
+
+        .auth-msg.success {
+            background: rgba(34, 117, 68, 0.25);
+            border: 1px solid #7ad39c;
+            color: #9bf0ba;
+        }
+
+@media screen and (max-width: 600px) {
+    body {
+        padding: 15px 10px;
+    }
+
+    .login-box {
+        width: 100%;
+        margin: 15px auto;
+        padding: 22px 15px;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+
+    input {
+        width: 100%;
+        font-size: 15px;
+    }
+
+    button[type="submit"] {
+        width: 100%;
+        padding: 14px;
+    }
+}
+    </style>
+</head>
+
+<body>
+
+<div class="ws-nav-bar">
+    <div class="ws-nav-group">
+        <button type="button" class="ws-nav-btn" data-ws-back data-fallback="index.html">← Back to Previous Page</button>
+        <a href="index.html" class="ws-nav-btn">🏠 Back to Home</a>
+    </div>
+</div>
+
+<div class="auth-shell">
+    <div class="login-box">
+
+        <h1>WildScape</h1>
+        <p>Welcome Back!</p>
+
+        <div id="loginBanner" class="flow-banner"></div>
+
+        <form id="loginForm">
+
+            <input type="email" name="email" placeholder="Email Address" autocomplete="email" required>
+
+            <input type="password" name="password" placeholder="Password" autocomplete="current-password" required>
+
+            <div id="loginStatus" class="auth-msg" role="alert"></div>
+
+            <button type="submit">LOGIN</button>
+
+        </form>
+
+        <p style="margin-top: 16px;">Don't have an account?
+            <a id="toRegisterLink" href="register.html">Register</a>
+        </p>
+
+    </div>
+</div>
+
+<script src="backend.js" defer></script>
+<script src="site.js" defer></script>
+<script src="auth.js" defer></script>
+
+</body>
+</html>

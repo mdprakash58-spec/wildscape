@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WildScape | Admin Dashboard</title>
+    <link rel="stylesheet" href="site.css">
+    <style>
+        body{margin:0;padding:18px 20px 50px;background:#10251B;color:#E8E5D9;font-family:Georgia,serif}
+        .dashboard{max-width:1200px;margin:20px auto}.dashboard h1,.dashboard h2{color:#C5A66A}
+        .dashboard h1{font-size:clamp(28px,4vw,42px);margin:14px 0}.dashboard h2{font-size:23px}
+        .admin-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:25px 0}
+        .stat,.card{background:#1D382A;border:1px solid rgba(197,166,106,.65);border-radius:14px;padding:20px}
+        .stat span{display:block;color:#C5A66A;font-size:14px}.stat strong{font-size:28px;display:block;margin-top:8px}
+        .card{margin:18px 0;overflow:hidden}.card p{line-height:1.6}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+        .toolbar input,.toolbar select,.card input,.card select,.card textarea{max-width:100%;padding:11px;background:#10251B;color:#E8E5D9;border:1px solid #8c784e;border-radius:7px}
+        .toolbar input{flex:1;min-width:200px}.card button,.toolbar button{padding:10px 16px;border:1px solid #C5A66A;border-radius:22px;background:#C5A66A;color:#10251B;cursor:pointer;font-weight:bold}
+        .card button.secondary{background:transparent;color:#E8E5D9}.card button.danger{background:#6e3029;color:white;border-color:#b76a5f}
+        .table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:600px}th,td{text-align:left;padding:11px;border-bottom:1px solid rgba(197,166,106,.3);vertical-align:top}th{color:#C5A66A}
+        .message-card{padding:16px;margin:14px 0;background:#10251B;border-left:4px solid #C5A66A;border-radius:8px;overflow-wrap:anywhere}
+        .message-card.unread{border-left-color:#e8d299}.message-card textarea{width:100%;min-height:80px;margin:10px 0;resize:vertical}
+        .badge{display:inline-block;padding:4px 9px;border:1px solid #C5A66A;border-radius:15px;font-size:12px;color:#C5A66A}
+        .empty{opacity:.8;padding:14px}.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}.form-grid label{display:block}.form-grid input,.form-grid select{display:block;width:100%;margin-top:6px}
+        @media(max-width:600px){body{padding:10px 10px 35px}.card{padding:15px}.stat{padding:15px}.admin-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.toolbar>*{width:100%}.dashboard{margin-top:14px}}
+    </style>
+</head>
+<body>
+<div class="ws-nav-bar">
+    <div class="ws-nav-group">
+        <button type="button" class="ws-nav-btn" data-ws-back data-fallback="index.html">← Back to Previous Page</button>
+        <a href="index.html" class="ws-nav-btn">🏠 Back to Home</a>
+    </div>
+    <div class="ws-nav-group">
+        <a href="trip-plans.html" class="ws-nav-btn primary">Your Trip Plans</a>
+        <button type="button" id="adminLogoutBtn" class="ws-nav-btn">Logout</button>
+    </div>
+</div>
+
+<main class="dashboard">
+    <h1>WildScape Admin</h1>
+    <p>Manage bookings, guests, UPI payment verifications, messages and hotel listings.</p>
+    <section class="admin-stats" id="adminStats" aria-live="polite"><div class="stat">Loading dashboard…</div></section>
+
+    <section class="card" id="paymentsSection">
+        <h2>UPI Payment Verification</h2>
+        <div id="paymentList" aria-live="polite">Loading payment submissions…</div>
+    </section>
+
+    <section class="card" id="usersSection">
+        <h2>Registered Users</h2>
+        <div class="toolbar"><input id="userSearch" type="search" placeholder="Search name, email or phone" aria-label="Search registered users">
+            <select id="userRoleFilter" aria-label="Filter users by role"><option value="">All roles</option><option>USER</option><option>ADMIN</option></select></div>
+        <div id="userList" aria-live="polite">Loading registered users…</div>
+        <div id="userDetails"></div>
+    </section>
+
+    <section class="card" id="messagesSection">
+        <h2>Messages <span class="badge" id="unreadBadge">0 unread</span></h2>
+        <div class="toolbar"><input id="messageSearch" type="search" placeholder="Search sender, email or message" aria-label="Search messages">
+            <select id="messageFilter" aria-label="Filter messages"><option value="all">All messages</option><option value="unread">Unread</option><option value="read">Read</option><option value="replied">Replied</option></select></div>
+        <div id="contactList" aria-live="polite">Loading messages…</div>
+    </section>
+
+    <section class="card"><h2>Manage Bookings</h2><div id="bookingList">Loading bookings…</div></section>
+    <section class="card"><h2>Hotel Requests</h2><div id="hotelReservationList">Loading hotel requests…</div></section>
+    <section class="card">
+        <h2>Manage Hotel Listings</h2>
+        <form id="hotelForm" class="form-grid">
+            <label>Hotel Name<input name="name" maxlength="150" required></label>
+            <label>District<select name="district" required><option value="">Choose District</option><option>Hassan</option><option>Mysuru</option><option>Kodagu</option><option>Chikkamagaluru</option><option>Uttara Kannada</option><option>Shivamogga</option><option>Dakshina Kannada</option><option>Belagavi</option><option>Bengaluru</option><option>Chamarajanagar</option></select></label>
+            <label>Address<input name="address" maxlength="220" required></label>
+            <label>Rooms<input name="rooms" type="number" min="1" max="1000" required></label>
+            <label>Price per night (INR)<input name="pricePerNight" type="number" min="0" step="0.01" required></label>
+            <label>Distance (km)<input name="distanceKm" type="number" min="0" step="0.1" placeholder="e.g. 4.5"></label>
+            <label>Facilities<input name="facilities" maxlength="400" placeholder="Wi-Fi, Parking, Dining"></label>
+            <div><button type="submit">ADD HOTEL</button></div>
+        </form>
+    </section>
+</main>
+<script src="backend.js"></script><script src="site.js" defer></script><script src="admin.js" defer></script>
+</body>
+</html>

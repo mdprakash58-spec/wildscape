@@ -1,0 +1,170 @@
+:root {
+    --forest: #10251B;
+    --moss: #1D382A;
+    --gold: #C5A66A;
+    --cream: #E8E5D9;
+}
+
+/* Shared Back & Home Navigation Bar */
+.ws-nav-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    max-width: 1100px;
+    margin: 0 auto 20px;
+    padding: 12px 16px;
+    background: rgba(16, 37, 27, 0.92);
+    border: 1px solid rgba(197, 166, 106, 0.55);
+    border-radius: 12px;
+}
+
+.ws-nav-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+}
+
+.ws-nav-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 9px 18px !important;
+    background: transparent !important;
+    color: var(--gold) !important;
+    border: 1px solid var(--gold) !important;
+    border-radius: 24px !important;
+    font-family: Georgia, serif;
+    font-size: 13px !important;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.ws-nav-btn:hover {
+    background: var(--gold) !important;
+    color: var(--forest) !important;
+}
+
+.ws-nav-btn.primary {
+    background: var(--gold) !important;
+    color: var(--forest) !important;
+}
+
+.ws-nav-btn.primary:hover {
+    background: var(--cream) !important;
+    color: var(--forest) !important;
+}
+
+/* White Calendar Icon across Desktop & Mobile */
+input[type="date"] {
+    color-scheme: dark;
+    position: relative;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: brightness(0) invert(1);
+    opacity: 1;
+    cursor: pointer;
+}
+
+/* Show / Hide Password Toggle */
+.ws-password-wrap {
+    position: relative;
+    width: 100%;
+    margin: 9px 0;
+}
+
+.ws-password-wrap input {
+    margin: 0 !important;
+    padding-right: 84px !important;
+    width: 100%;
+}
+
+.ws-password-toggle {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: auto !important;
+    margin: 0 !important;
+    padding: 6px 10px !important;
+    background: rgba(197, 166, 106, 0.16) !important;
+    color: var(--gold) !important;
+    border: 1px solid rgba(197, 166, 106, 0.5) !important;
+    border-radius: 6px !important;
+    font-size: 12px !important;
+    font-weight: bold;
+    line-height: 1.1;
+    cursor: pointer;
+    z-index: 2;
+}
+
+.ws-password-toggle:hover {
+    background: var(--gold) !important;
+    color: var(--forest) !important;
+}
+
+/* Shared Status Badges & Banners */
+.ws-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 16px;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 0.4px;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    background: rgba(197, 166, 106, 0.12);
+}
+
+.ws-badge.verified, .ws-badge.confirmed {
+    border-color: #7ad39c;
+    color: #9bf0ba;
+    background: rgba(34, 117, 68, 0.25);
+}
+
+.ws-badge.pending {
+    border-color: #e6c26e;
+    color: #f6dc99;
+    background: rgba(197, 166, 106, 0.2);
+}
+
+.ws-badge.rejected {
+    border-color: #e37e73;
+    color: #ffb8b0;
+    background: rgba(155, 48, 39, 0.3);
+}
+
+.ws-maps-notice {
+    margin-top: 10px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: rgba(197, 166, 106, 0.14);
+    border: 1px solid rgba(197, 166, 106, 0.6);
+    color: var(--cream);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+    .ws-nav-bar {
+        padding: 10px;
+    }
+    .ws-nav-group {
+        width: 100%;
+    }
+    .ws-nav-btn {
+        flex: 1 1 auto;
+        text-align: center;
+        padding: 9px 12px !important;
+        font-size: 12px !important;
+    }
+}

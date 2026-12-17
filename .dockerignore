@@ -1,0 +1,10 @@
+.env
+.env.*
+.tools/
+target/
+.git/
+__pycache__/
+*.py[cod]
+app.py
+requirements.txt
+setup_database.py

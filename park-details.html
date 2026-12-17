@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>WildScape | Park Details</title>
+
+    <link rel="stylesheet" href="site.css">
+    <link rel="stylesheet" href="park-details.css">
+</head>
+
+<body>
+
+    <div class="ws-nav-bar" style="margin-top: 18px;">
+        <div class="ws-nav-group">
+            <button type="button" class="ws-nav-btn" data-ws-back data-fallback="districts.html">← Back to Previous Page</button>
+            <a href="index.html" class="ws-nav-btn">🏠 Back to Home</a>
+        </div>
+        <div class="ws-nav-group">
+            <a href="districts.html" class="ws-nav-btn">Explore Districts</a>
+            <a href="trip-plans.html" class="ws-nav-btn primary">Your Trip Plans</a>
+        </div>
+    </div>
+
+    <main class="park-details">
+
+        <div id="parkContent">
+            <h2>Loading Park Details...</h2>
+        </div>
+
+    </main>
+
+    <script src="site.js" defer></script>
+    <script>
+        const parkData = localStorage.getItem("selectedPark");
+
+        const content = document.getElementById("parkContent");
+
+        if (!parkData) {
+            content.innerHTML = `
+                <h2>Park details not found!</h2>
+                <p>Please go back and select a park.</p>
+                <a href="districts.html" class="map-button">
+                    Explore Districts
+                </a>
+            `;
+        } else {
+
+            const park = JSON.parse(parkData);
+
+            const parkName = park.name || "Nature Destination";
+            const parkPlace = park.place || "Karnataka";
+            const parkDistrict = park.district || "";
+            const parkImage = park.image || "";
+
+            const descriptions = {
+                "Bisle Reserve Forest":
+                    "Bisle Reserve Forest is known for its rich greenery, beautiful mountain views and biodiversity.",
+
+                "Manjarabad Fort":
+                    "Manjarabad Fort is a historic star-shaped fort surrounded by beautiful natural landscapes.",
+
+                "Nagarahole National Park":
+                    "Nagarahole National Park is famous for its forests, wildlife and natural beauty.",
+
+                "Karanji Lake Nature Park":
+                    "Karanji Lake Nature Park is a peaceful nature destination known for its lake and birdlife."
+            };
+
+            const description = park.description || descriptions[parkName] ||
+                `${parkName} is a beautiful nature destination in ${parkPlace}, Karnataka. Explore its natural surroundings and enjoy the scenic beauty.`;
+
+            const mapURL =
+                "https://www.google.com/maps/search/?api=1&query=" +
+                encodeURIComponent(parkName + ", " + parkPlace + ", Karnataka, India");
+
+            content.innerHTML = `
+                <div class="park-image-container">
+                    <img
+                        src="${parkImage}"
+                        alt="${parkName}"
+                        class="main-park-image"
+                        onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1448375240586-882707db888b';"
+                    >
+                </div>
+
+                <h1>${parkName}</h1>
+
+                <h3>📍 ${parkPlace}, Karnataka</h3>
+
+                <div class="details-section">
+                    <h2>About This Place</h2>
+                    <p>${description}</p>
+                </div>
+
+                <div class="details-section">
+                    <h2>Nature Experience</h2>
+                    <p>
+                        Discover the beauty of Karnataka's natural landscapes.
+                        Enjoy the peaceful surroundings, greenery and scenic views.
+                    </p>
+                </div>
+
+                <div class="details-section">
+                    <h2>Things To Explore</h2>
+                    <ul>
+                        <li>Explore the natural surroundings</li>
+                        <li>Enjoy scenic views</li>
+                        <li>Photography</li>
+                        <li>Experience local nature and landscapes</li>
+                    </ul>
+                </div>
+
+                <div class="details-section">
+                    <h2>Best Time to Visit</h2>
+                    <p>
+                        The suitable visiting season depends on the destination.
+                        Check local conditions before planning your visit.
+                    </p>
+                </div>
+
+                <div id="parkActions">
+                    <a
+                        href="${mapURL}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        id="parkMapBtn"
+                        class="map-button">
+                        📍 VIEW ON GOOGLE MAPS
+                    </a>
+                    <a href="booking.html" id="planTripBtn" class="map-button">
+                        🌿 PLAN YOUR TRIP
+                    </a>
+                </div>
+            `;
+
+            document.getElementById("parkMapBtn").addEventListener("click", () => {
+                if (typeof wsShowMapsReturnNotice === "function") {
+                    wsShowMapsReturnNotice(document.getElementById("parkActions"));
+                }
+            });
+
+            document.getElementById("planTripBtn").addEventListener("click", () => {
+                const existing = (typeof wsLoadPendingTrip === "function" ? wsLoadPendingTrip() : null) || {};
+                const plan = {
+                    ...existing,
+                    selectedPark: parkName,
+                    district: parkDistrict || existing.district || ""
+                };
+                localStorage.setItem("pendingTripPlan", JSON.stringify(plan));
+            });
+        }
+    </script>
+<footer class="site-footer">
+    <h2>🌿 WildScape</h2>
+    <p>Explore Karnataka. Experience Nature.</p>
+    <p>Discover the beauty of forests, wildlife and nature.</p>
+    <small>© 2026 WildScape | Explore Karnataka</small>
+</footer>
+</body>
+</html>

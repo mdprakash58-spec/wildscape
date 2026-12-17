@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WildScape | Ready For Your Trip?</title>
+    <link rel="stylesheet" href="site.css">
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            padding: 25px 15px;
+            background:
+                linear-gradient(rgba(5, 20, 12, 0.84), rgba(5, 20, 12, 0.92)),
+                url("https://images.unsplash.com/photo-1448375240586-882707db888b") center/cover fixed;
+            color: #E8E5D9;
+            font-family: Georgia, serif;
+        }
+        .ready-card {
+            max-width: 640px;
+            margin: 30px auto;
+            padding: 40px 32px;
+            background: rgba(29, 56, 42, 0.96);
+            border: 1px solid #C5A66A;
+            border-radius: 18px;
+            text-align: center;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+        }
+        .ready-icon {
+            font-size: 46px;
+            margin-bottom: 10px;
+        }
+        .ready-card h1 {
+            color: #C5A66A;
+            font-size: clamp(26px, 4.5vw, 36px);
+            margin-bottom: 14px;
+        }
+        .ready-question {
+            font-size: 21px;
+            color: #E8E5D9;
+            margin: 18px 0 26px;
+            line-height: 1.5;
+        }
+        .trip-summary {
+            text-align: left;
+            background: #10251B;
+            border: 1px solid rgba(197, 166, 106, 0.55);
+            border-radius: 12px;
+            padding: 18px 20px;
+            margin: 20px 0 26px;
+            line-height: 1.8;
+        }
+        .trip-summary h2 {
+            color: #C5A66A;
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+        .choice-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            justify-content: center;
+            margin-top: 24px;
+        }
+        .choice-btn {
+            flex: 1 1 220px;
+            padding: 16px 24px;
+            border-radius: 30px;
+            font-family: Georgia, serif;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.25s;
+            letter-spacing: 0.6px;
+        }
+        .choice-excited {
+            background: #C5A66A;
+            color: #10251B;
+            border: 2px solid #C5A66A;
+        }
+        .choice-excited:hover {
+            background: #E8E5D9;
+            border-color: #E8E5D9;
+            transform: translateY(-2px);
+        }
+        .choice-no {
+            background: transparent;
+            color: #E8E5D9;
+            border: 2px solid #C5A66A;
+        }
+        .choice-no:hover {
+            background: rgba(197, 166, 106, 0.16);
+            color: #C5A66A;
+        }
+        @media (max-width: 600px) {
+            .ready-card { padding: 26px 18px; margin: 18px auto; }
+            .choice-row { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="ws-nav-bar">
+    <div class="ws-nav-group">
+        <button type="button" class="ws-nav-btn" data-ws-back data-fallback="booking.html">← Back to Previous Page</button>
+        <a href="index.html" class="ws-nav-btn">🏠 Back to Home</a>
+    </div>
+    <div class="ws-nav-group">
+        <a href="trip-plans.html" class="ws-nav-btn primary">Your Trip Plans</a>
+    </div>
+</div>
+
+<main class="ready-card">
+    <div class="ready-icon">🌿</div>
+    <h1>Trip Confirmation</h1>
+    <p class="ready-question">Are you sure you are ready for your trip?</p>
+
+    <div class="trip-summary" id="readyTripSummary">
+        <h2>Your Saved Trip Plan</h2>
+        <p>Loading your saved trip details...</p>
+    </div>
+
+    <div class="choice-row">
+        <button type="button" id="excitedBtn" class="choice-btn choice-excited">I'm So Excited!</button>
+        <button type="button" id="notReadyBtn" class="choice-btn choice-no">No</button>
+    </div>
+</main>
+
+<script src="backend.js"></script>
+<script src="site.js" defer></script>
+<script src="trip-ready.js" defer></script>
+</body>
+</html>

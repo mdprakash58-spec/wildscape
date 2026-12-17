@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WildScape | UPI Payment</title>
+    <link rel="stylesheet" href="site.css">
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            padding: 25px 15px;
+            background: #10251B;
+            color: #E8E5D9;
+            font-family: Georgia, serif;
+        }
+        .payment-shell {
+            max-width: 760px;
+            margin: 18px auto;
+            padding: 30px;
+            background: #1D382A;
+            border: 1px solid #C5A66A;
+            border-radius: 16px;
+        }
+        h1, h2, h3 {
+            color: #C5A66A;
+            margin-top: 0;
+        }
+        h1 { text-align: center; margin-bottom: 12px; }
+        .test-mode-banner {
+            padding: 14px 16px;
+            margin-bottom: 20px;
+            background: rgba(197, 166, 106, 0.16);
+            border: 1px solid #C5A66A;
+            border-radius: 10px;
+            font-size: 14px;
+            line-height: 1.55;
+        }
+        .panel {
+            background: #10251B;
+            border: 1px solid rgba(197, 166, 106, 0.55);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 10px 18px;
+            line-height: 1.7;
+        }
+        .amount-highlight {
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(197, 166, 106, 0.35);
+            font-size: 22px;
+            color: #C5A66A;
+            font-weight: bold;
+        }
+        .confirm-recipient-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin: 14px 0;
+            cursor: pointer;
+            line-height: 1.5;
+        }
+        .confirm-recipient-row input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            margin-top: 3px;
+            accent-color: #C5A66A;
+        }
+        .btn-gold {
+            width: 100%;
+            padding: 14px 20px;
+            background: #C5A66A;
+            color: #10251B;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 15px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .btn-gold:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+        }
+        .qr-container {
+            display: none;
+            margin-top: 18px;
+            padding: 20px;
+            text-align: center;
+            background: #162E22;
+            border: 1px solid #C5A66A;
+            border-radius: 12px;
+        }
+        .qr-frame {
+            display: inline-block;
+            padding: 12px;
+            background: #FFFFFF;
+            border-radius: 12px;
+            margin: 12px 0;
+        }
+        .qr-frame img {
+            display: block;
+            width: 240px;
+            height: 240px;
+        }
+        .instructions-list {
+            text-align: left;
+            padding-left: 20px;
+            line-height: 1.7;
+            font-size: 14px;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 13px;
+            margin-top: 8px;
+            background: #1D382A;
+            color: white;
+            border: 1px solid #C5A66A;
+            border-radius: 6px;
+        }
+        .status-box {
+            margin-top: 14px;
+            padding: 14px;
+            border-radius: 10px;
+            line-height: 1.6;
+        }
+        .status-box.pending {
+            background: rgba(197, 166, 106, 0.16);
+            border: 1px solid #C5A66A;
+        }
+        .status-box.verified {
+            background: rgba(34, 117, 68, 0.25);
+            border: 1px solid #7ad39c;
+            color: #d6fbe3;
+        }
+        .status-box.rejected {
+            background: rgba(155, 48, 39, 0.3);
+            border: 1px solid #e37e73;
+            color: #ffd5d0;
+        }
+        @media (max-width: 600px) {
+            body { padding: 15px 10px; }
+            .payment-shell { padding: 18px 14px; }
+            .qr-frame img { width: 200px; height: 200px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="ws-nav-bar">
+    <div class="ws-nav-group">
+        <button type="button" class="ws-nav-btn" data-ws-back data-fallback="hotels.html">← Back to Previous Page</button>
+        <a href="index.html" class="ws-nav-btn">🏠 Back to Home</a>
+    </div>
+    <div class="ws-nav-group">
+        <a href="trip-plans.html" class="ws-nav-btn primary">Your Trip Plans</a>
+    </div>
+</div>
+
+<main class="payment-shell">
+    <h1>Complete Your Hotel Payment</h1>
+
+    <div id="testModeBanner" class="test-mode-banner">
+        <strong>TEST MODE:</strong> No live payment gateway is connected. Do not make real financial transfers without the payment account holder's authorization. Scanning the QR code alone does not confirm a booking—admin verification of your UPI transaction reference (UTR) is required.
+    </div>
+
+    <section class="panel" id="bookingSummaryPanel">
+        <h2>Booking Summary</h2>
+        <p>Loading reservation details...</p>
+    </section>
+
+    <section class="panel" id="paymentStatusPanel" style="display:none;"></section>
+
+    <section class="panel" id="qrSetupPanel" style="display:none;">
+        <h2>Step 1: Confirm Authorized UPI Recipient &amp; Generate QR</h2>
+        <p>Intended Payment Recipient UPI ID: <strong id="recipientUpiDisplay">7760939288-z969@ybl</strong> (<span id="payeeNameDisplay">WildScape</span>)</p>
+
+        <label class="confirm-recipient-row">
+            <input type="checkbox" id="recipientConfirmCheckbox">
+            <span>I confirm that <strong>7760939288-z969@ybl</strong> is the authorized payment recipient for this booking and understand this is in Test Mode until real gateway verification is enabled.</span>
+        </label>
+
+        <button type="button" id="generateQrBtn" class="btn-gold">GENERATE AUTHORIZED UPI QR CODE</button>
+
+        <div id="qrDisplayBox" class="qr-container">
+            <h3>Scan with any UPI App</h3>
+            <p>Payee: <strong id="qrPayee">WildScape</strong> &middot; UPI ID: <strong id="qrUpi">7760939288-z969@ybl</strong></p>
+            <div class="qr-frame">
+                <img id="qrImage" alt="WildScape Authorized UPI Payment QR Code">
+            </div>
+            <p style="font-size:18px;color:#C5A66A;"><strong>Exact Amount: ₹<span id="qrAmount"></span></strong></p>
+            <p style="font-size:13px;opacity:0.9;">Displaying or scanning this QR code does <strong>not</strong> mark your booking as paid.</p>
+
+            <h3 style="margin-top:16px;">Payment Instructions</h3>
+            <ol class="instructions-list">
+                <li>Open Google Pay, PhonePe, Paytm, BHIM, or any compatible UPI app.</li>
+                <li>Scan the QR code above and verify the payee name and exact amount.</li>
+                <li>Complete the payment (or use your authorized test reference in Test Mode).</li>
+                <li>Enter the UPI Transaction Reference / UTR number below to submit for verification.</li>
+            </ol>
+        </div>
+    </section>
+
+    <section class="panel" id="utrSubmitPanel" style="display:none;">
+        <h2>Step 2: Submit UPI Transaction Reference / UTR</h2>
+        <form id="utrForm">
+            <label for="utrInput">UPI Transaction Reference / UTR Number</label>
+            <input type="text" id="utrInput" name="utrNumber" minlength="8" maxlength="35"
+                   pattern="[A-Za-z0-9\-]{8,35}"
+                   placeholder="Enter 12-digit UTR or reference (e.g. 412345678901)" required>
+            <button type="submit" class="btn-gold">SUBMIT PAYMENT FOR VERIFICATION</button>
+        </form>
+        <p id="utrErrorMsg" style="color:#ffb8b0;margin-top:10px;display:none;"></p>
+    </section>
+
+    <section class="panel" style="font-size:13px;opacity:0.88;">
+        <h3>Payment Security &amp; Automatic Verification Note</h3>
+        <p>All amounts are computed server-side in Spring Boot and stored in MySQL. Secret gateway keys are never exposed in frontend JavaScript. For automated real-time settlement in production, connect a verified gateway (such as Razorpay or Cashfree) with server-side webhook signature verification.</p>
+    </section>
+</main>
+
+<script src="backend.js"></script>
+<script src="site.js" defer></script>
+<script src="payment.js" defer></script>
+</body>
+</html>

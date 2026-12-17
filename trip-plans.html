@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WildScape | Your Trip Plans</title>
+    <link rel="stylesheet" href="site.css">
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            padding: 25px 15px 50px;
+            background: #10251B;
+            color: #E8E5D9;
+            font-family: Georgia, serif;
+        }
+        .plans-shell {
+            max-width: 1000px;
+            margin: 18px auto;
+        }
+        h1, h2, h3 {
+            color: #C5A66A;
+            margin-top: 0;
+        }
+        .page-head {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+        .card {
+            background: #1D382A;
+            border: 1px solid rgba(197, 166, 106, 0.65);
+            border-radius: 14px;
+            padding: 24px;
+            margin-bottom: 22px;
+        }
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px 20px;
+            line-height: 1.7;
+        }
+        .item-card {
+            background: #10251B;
+            border: 1px solid rgba(197, 166, 106, 0.5);
+            border-radius: 10px;
+            padding: 18px;
+            margin-top: 14px;
+            line-height: 1.7;
+        }
+        .saved-banner {
+            display: none;
+            padding: 12px 16px;
+            margin-bottom: 18px;
+            background: rgba(197, 166, 106, 0.16);
+            border: 1px solid #C5A66A;
+            border-radius: 10px;
+        }
+        .btn-gold {
+            display: inline-block;
+            padding: 12px 22px;
+            margin-top: 12px;
+            background: #C5A66A;
+            color: #10251B;
+            border: none;
+            border-radius: 25px;
+            font-weight: bold;
+            text-decoration: none;
+            cursor: pointer;
+            font-family: Georgia, serif;
+        }
+        .btn-gold:hover {
+            background: #E8E5D9;
+        }
+        .btn-outline {
+            display: inline-block;
+            padding: 10px 18px;
+            background: transparent;
+            color: #C5A66A;
+            border: 1px solid #C5A66A;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            font-family: Georgia, serif;
+        }
+        .btn-outline:hover {
+            background: #C5A66A;
+            color: #10251B;
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+            margin-top: 12px;
+        }
+        label { display: block; font-size: 14px; }
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 6px;
+            background: #10251B;
+            color: white;
+            border: 1px solid #C5A66A;
+            border-radius: 6px;
+        }
+        .msg-box {
+            margin-top: 10px;
+            font-size: 14px;
+        }
+        @media (max-width: 600px) {
+            body { padding: 15px 10px 35px; }
+            .card { padding: 18px 14px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="ws-nav-bar">
+    <div class="ws-nav-group">
+        <button type="button" class="ws-nav-btn" data-ws-back data-fallback="index.html">← Back to Previous Page</button>
+        <a href="index.html" class="ws-nav-btn">🏠 Back to Home</a>
+    </div>
+    <div class="ws-nav-group">
+        <a href="districts.html" class="ws-nav-btn">Explore Parks</a>
+        <a href="booking.html" class="ws-nav-btn">Plan New Trip</a>
+        <button type="button" id="logoutBtn" class="ws-nav-btn">Logout</button>
+    </div>
+</div>
+
+<main class="plans-shell">
+    <div class="page-head">
+        <h1>Your Trip Plans</h1>
+        <span id="adminLinkWrap"></span>
+    </div>
+
+    <div id="savedPlanBanner" class="saved-banner">
+        Your trip plan is safely saved. Whenever you feel ready, click <strong>EXPLORE HOTELS</strong> below to choose your stay.
+    </div>
+
+    <section class="card" id="userDetailsCard">
+        <h2>User Details</h2>
+        <div id="userDetailsContent">Loading your profile...</div>
+    </section>
+
+    <section class="card" id="tripDetailsCard">
+        <h2>Trip Details</h2>
+        <div id="tripDetailsContent">Loading your saved trip plans...</div>
+    </section>
+
+    <section class="card" id="hotelStatusCard">
+        <h2>Hotel Booking Status</h2>
+        <div id="hotelStatusContent">Loading hotel booking status...</div>
+    </section>
+
+    <section class="card" id="passwordCard">
+        <h2>Change Password</h2>
+        <form id="changePasswordForm">
+            <div class="form-grid">
+                <label>Current Password
+                    <input type="password" name="currentPassword" autocomplete="current-password" required>
+                </label>
+                <label>New Password (min 8 chars)
+                    <input type="password" name="newPassword" minlength="8" autocomplete="new-password" required>
+                </label>
+                <label>Confirm New Password
+                    <input type="password" name="confirmNewPassword" minlength="8" autocomplete="new-password" required>
+                </label>
+            </div>
+            <button type="submit" class="btn-gold">UPDATE PASSWORD</button>
+            <div id="passwordMsg" class="msg-box" aria-live="polite"></div>
+        </form>
+    </section>
+</main>
+
+<script src="backend.js"></script>
+<script src="site.js" defer></script>
+<script src="trip-plans.js" defer></script>
+</body>
+</html>

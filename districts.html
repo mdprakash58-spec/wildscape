@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>WildScape | Explore Karnataka</title>
+
+    <link rel="stylesheet" href="site.css">
+    <link rel="stylesheet" href="districts.css">
+</head>
+
+<body>
+
+    <header>
+        <h2>WildScape 🌿</h2>
+
+       <nav>
+    <a href="index.html">Home</a>
+    <a href="districts.html">Explore</a>
+    <a href="booking.html">Plan Trip</a>
+    <a href="hotels.html">Hotels</a>
+    <a href="trip-plans.html">Your Trip Plans</a>
+    <a href="register.html">Register</a>
+    <a href="login.html">Login</a>
+</nav>
+    </header>
+
+    <section class="district-hero">
+
+        <div class="overlay"></div>
+
+        <div class="district-content">
+
+            <div class="ws-nav-bar">
+                <div class="ws-nav-group">
+                    <button type="button" class="ws-nav-btn" data-ws-back data-fallback="index.html">← Back to Previous Page</button>
+                    <a href="index.html" class="ws-nav-btn">🏠 Back to Home</a>
+                </div>
+                <div class="ws-nav-group">
+                    <a href="trip-plans.html" class="ws-nav-btn primary">Your Trip Plans</a>
+                </div>
+            </div>
+
+            <h1>Explore Karnataka</h1>
+
+            <p>Discover the forests. Explore the wild.</p>
+
+            <h2>Select Your District</h2>
+
+            <div class="district-list" id="districtList">
+
+                <button onclick="showParks('Hassan')">Hassan</button>
+                <button onclick="showParks('Mysuru')">Mysuru</button>
+                <button onclick="showParks('Kodagu')">Kodagu</button>
+                <button onclick="showParks('Chikkamagaluru')">Chikkamagaluru</button>
+                <button onclick="showParks('Uttara Kannada')">Uttara Kannada</button>
+                <button onclick="showParks('Shivamogga')">Shivamogga</button>
+                <button onclick="showParks('Dakshina Kannada')">Dakshina Kannada</button>
+                <button onclick="showParks('Belagavi')">Belagavi</button>
+                <button onclick="showParks('Bengaluru')">Bengaluru</button>
+                <button onclick="showParks('Chamarajanagar')">Chamarajanagar</button>
+
+            </div>
+
+            <div class="search-box">
+
+                <h2>Search Your Favourite Park</h2>
+
+                <input
+                    type="text"
+                    id="parkSearch"
+                    placeholder="🔍 Search park name..."
+                >
+
+                <button onclick="searchParks()">SEARCH</button>
+
+
+
+<h3>Explore By Category</h3>
+
+<select id="categoryFilter" onchange="filterByCategory(this.value)">
+    <option value="">All Categories</option>
+    <option value="National Park">🌳 National Park</option>
+    <option value="Wildlife Sanctuary">🐅 Wildlife Sanctuary</option>
+    <option value="Forest">🌲 Forest</option>
+    <option value="Nature Park">🏞️ Nature Park</option>
+    <option value="Historical Place">🏛️ Historical Place</option>
+</select>
+
+</div>
+
+
+            </div>
+
+            <div id="parksSection"></div>
+            <div class="favorites-section">
+    <button onclick="showFavorites()">
+        ❤️ MY FAVORITES
+    </button>
+</div>
+
+        </div>
+
+    </section>
+    <footer class="site-footer">
+    <h2>🌿 WildScape</h2>
+    <p>Explore Karnataka. Experience Nature.</p>
+    <p>Discover the beauty of forests, wildlife and nature.</p>
+    <small>© 2026 WildScape | Explore Karnataka</small>
+</footer>
+
+    <script src="backend.js"></script>
+    <script src="site.js" defer></script>
+    <script src="districts.js"></script>
+
+    <script>
+
+        function searchParks() {
+
+            const searchValue = document
+                .getElementById("parkSearch")
+                .value.trim()
+                .toLowerCase();
+
+            const section = document.getElementById("parksSection");
+
+            if (!searchValue) {
+                section.innerHTML = "<h2>Please enter a park name!</h2>";
+                return;
+            }
+
+            let results = [];
+
+            for (const district in parks) {
+
+                parks[district].forEach((park, index) => {
+
+                    if (park.name.toLowerCase().includes(searchValue)) {
+
+                        results.push({
+                            park: park,
+                            district: district,
+                            index: index
+                        });
+
+                    }
+
+                });
+
+            }
+
+            if (results.length === 0) {
+
+                section.innerHTML = "<h2>No parks found. Try another name!</h2>";
+                return;
+
+            }
+
+            section.innerHTML = `
+                <h2>Search Results</h2>
+
+                <div class="park-list">
+
+                    ${results.map(item => `
+                        <div class="park-card">
+
+                            <img
+                                src="${item.park.image}"
+                                alt="${item.park.name}"
+                                onerror="
+                                    this.style.display='none';
+                                    this.nextElementSibling.style.display='flex';
+                                "
+                            >
+
+                            <div class="no-photo" style="display:none">
+                                Photo unavailable
+                            </div>
+
+                            <h3>${item.park.name}</h3>
+
+                            <p>📍 ${item.park.place}</p>
+
+                            <button onclick="showDetails('${item.district}', ${item.index})">
+                                EXPLORE PARK
+                            </button>
+
+                        </div>
+                    `).join("")}
+
+                </div>
+            `;
+
+            section.scrollIntoView({ behavior: "smooth" });
+
+        }
+
+        document.getElementById("parkSearch").addEventListener("keypress", function(event) {
+            if (event.key === "Enter") {
+                searchParks();
+            }
+        });
+
+function filterByCategory(category) {
+
+    const section = document.getElementById("parksSection");
+
+    let results = [];
+
+    for (const district in parks) {
+        parks[district].forEach((park, index) => {
+
+            if (!category || park.category === category) {
+                results.push({
+                    park: park,
+                    district: district,
+                    index: index
+                });
+            }
+
+        });
+    }
+
+    if (results.length === 0) {
+        section.innerHTML = "<h2>No parks found in this category.</h2>";
+        return;
+    }
+
+    section.innerHTML = `
+        <h2>Category Results</h2>
+
+        <div class="park-list">
+            ${results.map(item => `
+                <div class="park-card">
+                    <img src="${item.park.image}" alt="${item.park.name}">
+                    <h3>${item.park.name}</h3>
+                    <p>📍 ${item.park.place}</p>
+
+                    <button onclick="showDetails('${item.district}', ${item.index})">
+                        EXPLORE PARK
+                    </button>
+                </div>
+            `).join("")}
+        </div>
+    `;
+
+    section.scrollIntoView({ behavior: "smooth" });
+}
+
+
+    </script>
+
+</body>
+</html>

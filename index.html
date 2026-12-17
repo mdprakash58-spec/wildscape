@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>WildScape | Explore Nature</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h2>WildScape 🌿</h2>
+
+       <nav>
+    <a href="index.html">Home</a>
+    <a href="districts.html">Explore</a>
+    <a href="booking.html">Plan Trip</a>
+    <a href="hotels.html">Hotels</a>
+    <a href="trip-plans.html" class="nav-trip-plans-btn">YOUR TRIP PLANS</a>
+    <a href="register.html">Register</a>
+    <a href="login.html">Login</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+</nav>
+    </header>
+
+    <section class="hero">
+
+        <video id="bgVideo" playsinline preload="auto">
+            <source src="background.mp4" type="video/mp4">
+        </video>
+
+        <div class="overlay"></div>
+
+        <!-- Start screen -->
+        <div class="start-screen" id="startScreen">
+            <h2>WELCOME TO WILDSCAPE</h2>
+
+            <button onclick="startExperience()">
+                START EXPERIENCE
+            </button>
+        </div>
+
+        <!-- Appears after video ends -->
+        <div class="content" id="heroContent">
+
+            <h1>Discover The Wild</h1>
+
+            <p>Explore Nature. Experience Freedom.</p>
+
+            <button onclick="openWebsite()">
+                EXPLORE NATURE
+            </button>
+
+        </div>
+
+    </section>
+
+    <section id="about">
+        <h1>About WildScape</h1>
+        <p>Discover the beauty of forests and wildlife.</p>
+    </section>
+
+    <section id="contact">
+        <h1>Contact Us</h1>
+        <p>Your journey into the wild begins here.</p>
+    </section>
+
+    <script src="script.js"></script>
+<footer class="site-footer">
+    <h2>🌿 WildScape</h2>
+    <p>Explore Karnataka. Experience Nature.</p>
+    <p>Discover the beauty of Karnataka's wild places.</p>
+    <small>© 2026 WildScape | Explore Karnataka</small>
+</footer>
+</body>
+</html>

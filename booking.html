@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WildScape | Travel Booking</title>
+    <link rel="stylesheet" href="site.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 25px 15px;
+            background: #10251B;
+            color: #E8E5D9;
+            font-family: Georgia, serif;
+        }
+
+        .booking-box {
+            max-width: 550px;
+            margin: 20px auto;
+            padding: 30px;
+            background: #1D382A;
+            border: 1px solid #C5A66A;
+            border-radius: 15px;
+        }
+
+        h1 {
+            color: #C5A66A;
+            text-align: center;
+        }
+
+        .step-hint {
+            text-align: center;
+            font-size: 14px;
+            color: #E8E5D9;
+            opacity: 0.9;
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-top: 17px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 13px;
+            margin-top: 8px;
+            background: #10251B;
+            color: white;
+            border: 1px solid #C5A66A;
+            border-radius: 6px;
+        }
+
+        button[type="submit"] {
+            width: 100%;
+            padding: 14px;
+            margin-top: 25px;
+            background: #C5A66A;
+            color: #10251B;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .status-msg {
+            margin-top: 14px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            background: rgba(197, 166, 106, 0.14);
+            border: 1px solid #C5A66A;
+            font-size: 14px;
+            display: none;
+        }
+
+@media screen and (max-width: 600px) {
+    body {
+        padding: 15px 10px;
+    }
+
+    .booking-box {
+        width: 100%;
+        margin: 15px auto;
+        padding: 20px 15px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+
+    input, select {
+        width: 100%;
+        font-size: 15px;
+    }
+
+    button[type="submit"] {
+        width: 100%;
+        padding: 14px;
+    }
+}
+    </style>
+</head>
+
+<body>
+
+<div class="ws-nav-bar">
+    <div class="ws-nav-group">
+        <button type="button" class="ws-nav-btn" data-ws-back data-fallback="park-details.html">← Back to Previous Page</button>
+        <a href="index.html" class="ws-nav-btn">🏠 Back to Home</a>
+    </div>
+    <div class="ws-nav-group">
+        <a href="trip-plans.html" class="ws-nav-btn primary">Your Trip Plans</a>
+    </div>
+</div>
+
+<div class="booking-box">
+
+    <h1>Plan Your Journey</h1>
+    <p class="step-hint">Save your destination and trip details to continue your WildScape plan.</p>
+
+    <label>Selected Park</label>
+    <input type="text" id="selectedPark" readonly
+           placeholder="Your selected park will appear here">
+
+    <form id="bookingForm">
+
+        <label>Your Name</label>
+        <input type="text" id="travellerName" name="name" placeholder="Enter your name" maxlength="120" required>
+
+        <label>Select District</label>
+        <select id="districtSelect" name="district" required>
+            <option value="">Choose District</option>
+            <option>Hassan</option>
+            <option>Mysuru</option>
+            <option>Kodagu</option>
+            <option>Chikkamagaluru</option>
+            <option>Uttara Kannada</option>
+            <option>Shivamogga</option>
+            <option>Dakshina Kannada</option>
+            <option>Belagavi</option>
+            <option>Bengaluru</option>
+            <option>Chamarajanagar</option>
+        </select>
+
+        <label>Travel Date</label>
+        <input type="date" id="travelDate" name="travelDate" required>
+
+        <label>Number of Visitors</label>
+        <input type="number" id="visitorsInput" name="visitors" min="1" max="20"
+               placeholder="Number of people" value="2" required>
+
+        <label>Hotel Required?</label>
+        <select id="hotelRequiredSelect" name="hotelRequired" required>
+            <option value="">Choose</option>
+            <option value="Yes" selected>Yes</option>
+            <option value="No">No</option>
+        </select>
+
+        <div id="bookingStatus" class="status-msg" role="alert"></div>
+
+        <button type="submit">PLAN YOUR TRIP</button>
+
+    </form>
+
+</div>
+
+<script src="backend.js"></script>
+<script src="site.js" defer></script>
+<script src="booking.js" defer></script>
+
+</body>
+</html>

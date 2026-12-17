@@ -1,0 +1,262 @@
+:root {
+    --forest: #10251B;
+    --moss: #1D382A;
+    --gold: #C5A66A;
+    --cream: #E8E5D9;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Georgia, serif;
+    background: var(--forest);
+    color: var(--cream);
+}
+
+/* NAVIGATION */
+
+header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 25px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 10;
+    background: linear-gradient(
+        to bottom,
+        rgba(5, 20, 12, 0.8),
+        transparent
+    );
+}
+
+header h2 {
+    color: var(--gold);
+    font-size: 28px;
+    letter-spacing: 3px;
+}
+
+nav a {
+    color: var(--cream);
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: var(--gold);
+}
+
+nav a.nav-trip-plans-btn {
+    padding: 8px 16px;
+    border: 1px solid var(--gold);
+    border-radius: 22px;
+    color: var(--gold);
+    font-size: 13px;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+nav a.nav-trip-plans-btn:hover {
+    background: var(--gold);
+    color: var(--forest);
+}
+
+/* HERO VIDEO */
+
+.hero {
+    height: 100vh;
+    min-height: 550px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+}
+
+.hero video {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(4, 18, 10, 0.45);
+    z-index: 1;
+}
+
+/* START SCREEN */
+
+.start-screen {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 20px;
+}
+
+.start-screen h2 {
+    color: var(--gold);
+    font-size: 30px;
+    letter-spacing: 4px;
+    margin-bottom: 30px;
+}
+
+/* FINAL CONTENT */
+
+.content {
+    position: absolute;
+    z-index: 2;
+    max-width: 92%;
+    padding: 20px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 1.5s ease;
+}
+
+.content h1 {
+    font-size: clamp(40px, 7vw, 78px);
+    color: var(--cream);
+    margin-bottom: 20px;
+}
+
+.content p {
+    font-size: 18px;
+    letter-spacing: 3px;
+    margin-bottom: 35px;
+}
+
+/* BUTTONS */
+
+button {
+    padding: 15px 38px;
+    border: 1px solid var(--gold);
+    border-radius: 30px;
+    background: var(--gold);
+    color: var(--forest);
+    font-size: 15px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: transparent;
+    color: var(--gold);
+}
+
+/* ABOUT AND CONTACT */
+
+section:not(.hero) {
+    padding: 100px 7%;
+    text-align: center;
+    background: var(--forest);
+}
+
+section:not(.hero) h1 {
+    color: var(--gold);
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+section:not(.hero) p {
+    line-height: 1.8;
+    color: var(--cream);
+}
+
+/* MOBILE DESIGN */
+
+@media (max-width: 600px) {
+
+    header {
+        padding: 18px;
+    }
+.site-footer {
+    background: #081b13;
+    color: #e8e5d9;
+    text-align: center;
+    padding: 35px 15px;
+    margin-top: 50px;
+    border-top: 2px solid #c5a66a;
+}
+
+.site-footer h2 {
+    color: #c5a66a;
+    margin-bottom: 12px;
+}
+
+.site-footer p {
+    margin: 10px;
+}
+
+.site-footer small {
+    display: block;
+    margin-top: 20px;
+    color: #c5a66a;
+}
+    header h2 {
+        font-size: 20px;
+    }
+
+    nav a {
+        margin-left: 8px;
+        font-size: 11px;
+    }
+
+    .start-screen h2 {
+        font-size: 22px;
+    }
+
+    .content p {
+        font-size: 14px;
+        letter-spacing: 1px;
+    }
+}
+/* MOBILE RESPONSIVE DESIGN */
+
+@media screen and (max-width: 768px) {
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    nav a {
+        font-size: 14px;
+        padding: 8px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    .park-list {
+        grid-template-columns: 1fr;
+    }
+
+    img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    button {
+        max-width: 100%;
+    }
+}
